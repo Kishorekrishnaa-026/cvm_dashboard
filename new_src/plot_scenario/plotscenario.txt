@@ -1,0 +1,83 @@
+
+PLOTLY VISUALIZATION GUIDE FOR TELECOM CUSTOMER DATA
+
+What is Plotly?
+---------------
+Plotly is a graphing library for creating interactive, web-based visualizations in Python.
+
+Install using:
+    pip install plotly
+
+Import in Python:
+    import plotly.express as px
+    import plotly.graph_objects as go
+
+
+PLOTS YOU CAN CREATE BASED ON YOUR DATA
+=======================================
+
+1. Customer Profile Analysis
+----------------------------
+- Analyze top cities using the 'city' column with a bar chart.
+- Analyze top countries using the 'countrycode' column with a bar chart.
+- Show customer tenure distribution using 'tenure_days' or 'tenure_months' with a histogram.
+- Track customer onboarding over the years using 'customerin_date_time' with a line or bar chart.
+
+2. Churn and Retention
+----------------------
+- Compare churned vs retained customers using the 'churn' column with a bar chart.
+- Analyze churn rate over years using 'customerin_date_time' and 'churn'.
+- Show churn rates per segment using 'nbo_segment' and 'churn' with stacked bar charts.
+- Map recommended actions to segments using 'nbo_segment' and 'nba_action' in a heatmap.
+
+3. Top-Up and Bundle Analysis
+-----------------------------
+- Compare top-up and bundle spend using 'topup_sum' and 'bundle_sum_spend' with bar or box plots.
+- Visualize top-up activity by hour using 'topup_peak_hour' with a bar chart.
+- Analyze bundle purchase activity by day using 'bundle_peak_day_num' with a bar chart.
+- Plot bundle frequency using 'bundle_count' and 'unique_bundles' with a histogram.
+- Compare first vs last bundle purchase dates using a scatter or line plot.
+
+4. ARPU / CLV / RFM Analysis
+----------------------------
+- Segment customers by revenue using 'arpu_category' with a pie or bar chart.
+- Segment by lifetime value using 'clv_category' with a pie or bar chart.
+- Show RFM score segments using 'RFM_Score' or 'rfm_category' with a bar chart.
+- Visualize R, F, M scores vs churn using box plots.
+
+5. Sentiment & NPS
+------------------
+- Show distribution of support sentiment using 'pos_sent', 'neg_sent', 'neu_sent' with bar charts.
+- Display NPS categories using 'nps_category' with a pie or bar chart.
+- Analyze correlation between NPS and ARPU using 'nps_score_proxy' and 'arpu_category' with box plots.
+
+6. Customer Issues
+------------------
+- Count complaints and inquiries using 'count_complain' and 'count_inquiry' with bar or box plots.
+- Show most frequent issue types using 'dominant_issue_type' with a bar chart.
+- Compare support sentiment and churn using 'overall_sentiment_with_count' and 'churn'.
+
+7. Time-Based Trends
+--------------------
+- Track monthly onboarding using 'customerin_date_time' with a line or area chart.
+- Visualize customer inactivity using 'last_activity_date' or 'Recency' with a histogram.
+- Analyze spending trends over time using 'customerin_date_time' and 'total_spend_amount' with a line chart.
+
+Sample Plotly Syntax
+====================
+
+1. Churn Bar Chart:
+fig = px.bar(df['churn'].value_counts().reset_index(), x='index', y='churn', title='Churn Distribution')
+
+2. Pie Chart for ARPU:
+fig = px.pie(df, names='arpu_category', title='ARPU Segment Distribution')
+
+3. Line Plot for Monthly Onboarding:
+df['join_month'] = pd.to_datetime(df['customerin_date_time']).dt.to_period('M')
+fig = px.line(df.groupby('join_month').size().reset_index(name='count'), x='join_month', y='count')
+
+4. Histogram of Bundles:
+fig = px.histogram(df, x='bundle_count', nbins=30, title='Bundle Purchase Distribution')
+
+5. Box Plot: Topup Spend vs Churn:
+fig = px.box(df, x='churn', y='topup_sum', title='Topup Spend vs Churn')
