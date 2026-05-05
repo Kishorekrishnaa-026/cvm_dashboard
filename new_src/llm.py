@@ -7,7 +7,7 @@ from logger import logger
 
 class GroqLlamaVision:
 
-    def __init__(self,api_key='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',model = "meta-llama/llama-4-scout-17b-16e-instruct"):
+    def __init__(self,api_key='secret_key',model = "meta-llama/llama-4-scout-17b-16e-instruct"):
         self.client = Groq(api_key=api_key)
         self.params = {
             "model": model,
@@ -54,7 +54,7 @@ class GroqLlamaVision:
 
 class TogetherLLM:
     
-    def __init__(self,api_key="0427abc1e94a8c9e370665c1850c62ced853458ebfdb1059db88c45be72376f4",model="arcee-ai/virtuoso-large"):
+    def __init__(self,api_key='secret_key',model="arcee-ai/virtuoso-large"):
         self.model=model
         self.client = Client(api_key=api_key)
         self.sampling_params = {
@@ -107,7 +107,7 @@ class TogetherLLM:
 
 class GroqLLM:
 
-    def __init__(self,api_key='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',model = "llama-3.3-70b-versatile"):
+    def __init__(self,api_key='secret_key',model = "llama-3.3-70b-versatile"):
 
         self.model=model
         self.client = Groq(api_key=api_key)
@@ -168,7 +168,7 @@ class GroqLLM:
 class GroqLLM_dashboard:
 
     def __init__(self,model = "meta-llama/llama-4-maverick-17b-128e-instruct"):
-        self.client = Groq(api_key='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')
+        self.client = Groq(api_key='secret')
         self.params = {
             "model": model,
             "temperature": 0.7,
@@ -199,7 +199,7 @@ class GroqLLM_dashboard:
 class GroqLLMCheck:
 
     def __init__(self,model = "deepseek-r1-distill-llama-70b-specdec"):
-        self.client = Groq(api_key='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')
+        self.client = Groq(api_key='secret')
         self.params = {
             "model": model,
             "temperature": 0.7,
@@ -229,7 +229,7 @@ class GroqLLMCheck:
 
 class LlamaVision:
 
-    def __init__(self,api_key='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',model = "meta-llama/llama-4-maverick-17b-128e-instruct"):
+    def __init__(self,api_key='secret',model = "meta-llama/llama-4-maverick-17b-128e-instruct"):
         self.client = Groq(api_key=api_key)
         self.params = {
             "model": model,
@@ -274,7 +274,7 @@ class LlamaVision:
 
 class TogetherVision:
     
-    def __init__(self,api_key="0427abc1e94a8c9e370665c1850c62ced853458ebfdb1059db88c45be72376f4"):
+    def __init__(self,api_key="secret"):
 
         self.client = Client(api_key=api_key)
         # self.getDescriptionPrompt = "You are a UX/UI designer. Describe the attached screenshot or UI mockup in detail. I will feed in the output you give me to a coding model that will attempt to recreate this mockup, so please think step by step and describe the UI in detail. Pay close attention to background color, text color, font size, font family, padding, margin, border, etc. Match the colors and sizes exactly. Make sure to mention every part of the screenshot including any headers, footers, etc. Use the exact text from the screenshot."
@@ -332,7 +332,7 @@ import base64
 
 class TogetherImage:
     def __init__(self):
-        self.client = Client(api_key="0427abc1e94a8c9e370665c1850c62ced853458ebfdb1059db88c45be72376f4")
+        self.client = Client(api_key="secret")
 
     def encode_image(self,image_path):
         with open(image_path, "rb") as image_file:
